@@ -53,7 +53,7 @@ jobs:
 - `logs-level`: Optional console log level filter: `debug`, `info`, `log`, `warn`, or `error`.
 - `telegram-chat-id`: Optional Telegram chat id to link to this repo for deployment notifications and future repo alerts.
 - `telegram-user-id`: Optional alias for `telegram-chat-id`.
-- `telegram-events`: Optional comma-separated notification events. Defaults to `deploy_success,deploy_warning,deploy_error,app_suspended,payment_request`.
+- `telegram-events`: Optional comma-separated notification events. Blank means all supported events: `deploy_success,deploy_warning,deploy_error,app_suspended,payment_request`.
 - `telegram-bot-token`: Optional Telegram bot token. When set with `telegram-chat-id`, the action sends one live deployment status message directly through that bot and edits it until completion.
 - `telegram-thread-id`: Optional Telegram message thread id for forum topics when `telegram-bot-token` is set.
 - `telegram-message-id`: Optional Telegram message id to edit when `telegram-bot-token` is set. Use the `telegram-message-id` output from an earlier notification step.
