@@ -170,9 +170,11 @@ const notifyW7s = async () => {
 };
 
 (async () => {
-  if (!chatId) return;
-  if (botToken) await notifyTelegramDirectly();
-  else if (process.env.W7S_TELEGRAM_DIRECT_REQUIRED === "true") {
+  if (botToken) {
+    if (!chatId) return;
+    await notifyTelegramDirectly();
+  } else if (deployToken) await notifyW7s();
+  else if (chatId && process.env.W7S_TELEGRAM_DIRECT_REQUIRED === "true") {
     console.log("::warning title=W7S Telegram notification skipped::telegram-chat-id was provided, but telegram-bot-token is empty.");
   }
 })().catch((error) => {

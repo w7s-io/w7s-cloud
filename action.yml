@@ -17,7 +17,7 @@ inputs:
   deploy-timeout:
     description: Maximum number of seconds to allow for the deploy upload request.
     required: false
-    default: "90"
+    default: "300"
   install-command:
     description: Optional install command to run before deployment.
     required: false
