@@ -77,7 +77,7 @@ To receive Telegram notifications, start a chat with the W7S bot first. The bot 
     telegram-events: deploy_success,deploy_warning,deploy_error,app_suspended,payment_request
 ```
 
-W7S stores the Telegram chat id against the repo/environment after a successful authenticated deploy. That lets W7S send later repo alerts such as usage suspensions or payment requests. During deployment, the action also reports start, packaging, upload, and final status events back to W7S so the W7S-managed bot can send platform-bot status updates. W7S also receives those status events for platform admin notifications even when the deployer does not provide a Telegram chat id.
+W7S stores the Telegram chat id against the repo/environment after a successful authenticated deploy. That lets W7S send later repo alerts such as usage suspensions or payment requests. During deployment, the action also reports start, packaging, upload, and final status events back to W7S so the W7S-managed bot can send one platform-bot status message and edit it with the latest deployment status. W7S also receives those status events for platform admin notifications even when the deployer does not provide a Telegram chat id.
 
 To send live deployment status directly from the action through your own Telegram bot, add `telegram-bot-token`. In direct mode, W7S is not needed for the live Telegram message; the action sends the initial message and edits the same message while deployment progresses.
 

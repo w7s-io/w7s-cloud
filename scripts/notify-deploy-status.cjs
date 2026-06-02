@@ -65,7 +65,10 @@ const buildBody = () => {
     deployment: deployment || null,
     telegram: {
       chatId: chatId || null,
-      events: events || null
+      events: events || null,
+      messageId: messageIdPath && fs.existsSync(messageIdPath)
+        ? fs.readFileSync(messageIdPath, "utf8").trim() || null
+        : null
     },
     github: {
       repository: value(deployment?.repository || process.env.GITHUB_REPOSITORY_NAME || process.env.GITHUB_REPOSITORY),
@@ -167,6 +170,9 @@ const notifyW7s = async () => {
     const text = await response.text().catch(() => "");
     throw new Error(text || `HTTP ${response.status}`);
   }
+  const payload = await response.json().catch(() => null);
+  const messageId = payload?.data?.telegramMessageId;
+  if (messageId && messageIdPath) fs.writeFileSync(messageIdPath, String(messageId));
 };
 
 (async () => {
