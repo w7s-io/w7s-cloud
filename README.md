@@ -39,6 +39,7 @@ jobs:
 - `deploy-url`: W7S deploy endpoint. Defaults to `https://w7s.cloud/api/v1/deploy`.
 - `token`: GitHub token used for W7S deploy authorization. Defaults to `github.token`.
 - `environment`: Optional W7S environment override.
+- `deploy-timeout`: Maximum number of seconds to allow for the deploy upload request. Defaults to `90`.
 - `install-command`: Optional command run before packaging.
 - `build-command`: Optional command run before packaging.
 - `vars`: Optional comma-separated environment variable names to pass as plain-text Worker bindings.
