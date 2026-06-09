@@ -37,6 +37,22 @@ const readPayload = () => {
   }
 };
 
+const commitMessageFromEvent = () => {
+  const eventPath = process.env.GITHUB_EVENT_PATH;
+  if (!eventPath || !fs.existsSync(eventPath)) return "";
+  try {
+    const event = JSON.parse(fs.readFileSync(eventPath, "utf8"));
+    return event?.head_commit?.message ||
+      event?.commits?.[event.commits.length - 1]?.message ||
+      event?.workflow_run?.head_commit?.message ||
+      "";
+  } catch {
+    return "";
+  }
+};
+
+const firstLine = (input) => String(input || "").split(/\r?\n/)[0]?.trim() || "";
+
 const stageLabels = {
   start: "Deployment started",
   package: "Packaging repository",
@@ -74,6 +90,7 @@ const buildBody = () => {
       repository: value(deployment?.repository || process.env.GITHUB_REPOSITORY_NAME || process.env.GITHUB_REPOSITORY),
       branch: value(deployment?.branch || process.env.GITHUB_REF_NAME_VALUE || process.env.GITHUB_REF_NAME),
       commitSha: value(deployment?.commitSha || process.env.GITHUB_SHA_VALUE || process.env.GITHUB_SHA),
+      commitMessage: firstLine(process.env.GITHUB_COMMIT_MESSAGE_VALUE || commitMessageFromEvent()),
       workflow: value(process.env.GITHUB_WORKFLOW_VALUE || process.env.GITHUB_WORKFLOW),
       runId: value(process.env.GITHUB_RUN_ID_VALUE || process.env.GITHUB_RUN_ID),
       runAttempt: value(process.env.GITHUB_RUN_ATTEMPT_VALUE || process.env.GITHUB_RUN_ATTEMPT),
@@ -92,6 +109,7 @@ const buildTelegramMessage = () => {
   const branch = value(deployment?.branch || body.github.branch, "n/a");
   const environment = value(deployment?.environment || body.environment, "production");
   const commit = shortSha(deployment?.commitSha || body.github.commitSha);
+  const commitMessage = firstLine(body.github.commitMessage);
   const label = stageLabels[stage] || value(stage, "Deployment update");
   const lines = [
     `W7S ${label}`,
@@ -102,6 +120,7 @@ const buildTelegramMessage = () => {
     `Commit: ${commit}`
   ];
 
+  if (commitMessage) lines.push(`Commit message: ${commitMessage}`);
   if (body.github.workflow) lines.push(`Workflow: ${body.github.workflow}`);
   if (body.url) lines.push(`URL: ${body.url}`);
   if (body.httpStatus) lines.push(`HTTP: ${body.httpStatus}`);

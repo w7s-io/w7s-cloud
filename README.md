@@ -62,6 +62,7 @@ jobs:
 - `telegram-status-stage`: Status stage to send when `telegram-notify-only` is `true`. Defaults to `start`.
 
 The action packages the working directory as a ZIP archive, excluding `.git`, `node_modules`, `.wrangler`, and `dist/.vite`, then posts it to the W7S deploy endpoint with repository, branch, and commit headers.
+Telegram deployment status messages include the commit SHA and the first line of the GitHub commit message when the workflow event provides one.
 
 If the workflow deploys a build directory with `working-directory` and that directory does not contain a `CNAME`, the action copies the repository root `CNAME` into the deploy directory before packaging. A `CNAME` already present in the deploy directory is left unchanged.
 
