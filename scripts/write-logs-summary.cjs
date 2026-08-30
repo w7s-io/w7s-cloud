@@ -66,6 +66,7 @@ const logsUrlFor = (params) => {
   url.searchParams.set("limit", params.limit);
   if (params.kind) url.searchParams.set("kind", params.kind);
   if (params.level) url.searchParams.set("level", params.level);
+  if (params.application) url.searchParams.set("application", params.application);
   return url;
 };
 
@@ -179,7 +180,8 @@ const main = async () => {
     hours: queryInteger("W7S_LOGS_HOURS", 1, 1, 168),
     limit: queryInteger("W7S_LOGS_LIMIT", 50, 1, 500),
     kind: String(process.env.W7S_LOGS_KIND || "").trim(),
-    level: String(process.env.W7S_LOGS_LEVEL || "").trim()
+    level: String(process.env.W7S_LOGS_LEVEL || "").trim(),
+    application: String(process.env.W7S_APPLICATION || "").trim()
   });
 
   const { response, payload, raw } = await requestLogs(logsUrl);

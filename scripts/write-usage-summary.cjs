@@ -64,6 +64,7 @@ const usageUrlFor = (params) => {
   url.search = "";
   url.searchParams.set("date", usageDate(params.deployedAt));
   if (params.environment) url.searchParams.set("environment", params.environment);
+  if (params.application) url.searchParams.set("application", params.application);
   return url;
 };
 
@@ -88,6 +89,7 @@ const readUsageTarget = (deployPayload) => {
     ? sanitizeEnvironment(explicitEnvironment)
     : environmentForBranch(branch);
   const deployedAt = deployment?.deployedAt || process.env.W7S_USAGE_AT || new Date().toISOString();
+  const application = deployment?.application || process.env.W7S_APPLICATION || "";
   const commitSha = deployment?.commitSha ||
     process.env.W7S_USAGE_COMMIT_SHA ||
     process.env.GITHUB_SHA_VALUE ||
@@ -105,7 +107,8 @@ const readUsageTarget = (deployPayload) => {
     deploymentUrl: deployPayload?.data?.url || null,
     repository,
     environment,
-    deployedAt
+    deployedAt,
+    application
   };
 };
 
@@ -368,7 +371,8 @@ const main = async () => {
       deployUrl,
       repository: target.repository,
       environment: target.environment,
-      deployedAt: target.deployedAt
+      deployedAt: target.deployedAt,
+      application: target.application
     });
   } catch (error) {
     console.log(`W7S usage warnings: skipped (${error instanceof Error ? error.message : String(error)}).`);

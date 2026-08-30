@@ -100,6 +100,9 @@ inputs:
     default: "start"
 
 outputs:
+  application:
+    description: Stable W7S application identity read from the deployed w7s.json name.
+    value: ${{ steps.deploy.outputs.application }}
   logs-count:
     description: Number of log records returned when logs-check-only is true.
     value: ${{ steps.logs.outputs['logs-count'] }}
@@ -295,6 +298,10 @@ runs:
         node "$GITHUB_ACTION_PATH/scripts/write-deploy-metadata.cjs" "$PWD" "$metadata_dir"
         vars_header="$(cat "$metadata_dir/vars.b64")"
         secrets_header="$(cat "$metadata_dir/secrets.b64")"
+        application_name="$(node "$GITHUB_ACTION_PATH/scripts/read-application-name.cjs" "$PWD")"
+        if [ -n "$application_name" ]; then
+          echo "application=$application_name" >> "$GITHUB_OUTPUT"
+        fi
 
         if [ ! -f CNAME ] && [ -n "${GITHUB_WORKSPACE:-}" ] && [ -f "$GITHUB_WORKSPACE/CNAME" ]; then
           cp "$GITHUB_WORKSPACE/CNAME" CNAME
@@ -324,6 +331,9 @@ runs:
         fi
         if [ -n "$secrets_header" ]; then
           curl_headers+=(-H "x-w7s-secrets: ${secrets_header}")
+        fi
+        if [ -n "$application_name" ]; then
+          curl_headers+=(-H "x-w7s-application: ${application_name}")
         fi
         if [ -n "$telegram_chat_id" ]; then
           curl_headers+=(-H "x-w7s-telegram-chat-id: ${telegram_chat_id}")
@@ -358,6 +368,7 @@ runs:
     - name: Check usage
       if: ${{ inputs.usage-check-only == 'true' && inputs.telegram-notify-only != 'true' }}
       shell: bash
+      working-directory: ${{ inputs.working-directory }}
       env:
         INPUT_DEPLOY_URL: ${{ inputs.deploy-url }}
         INPUT_TOKEN: ${{ inputs.token }}
@@ -387,6 +398,7 @@ runs:
         W7S_USAGE_ENVIRONMENT="$INPUT_ENVIRONMENT" \
         W7S_USAGE_BRANCH="$GITHUB_REF_NAME_VALUE" \
         W7S_USAGE_COMMIT_SHA="$GITHUB_SHA_VALUE" \
+        W7S_APPLICATION="$(node "$GITHUB_ACTION_PATH/scripts/read-application-name.cjs" "$PWD")" \
         W7S_DEPLOY_TOKEN="$deploy_token" \
         W7S_GITHUB_TOKEN="$GITHUB_ACTION_TOKEN" \
           node "$GITHUB_ACTION_PATH/scripts/write-usage-summary.cjs" "" "$INPUT_DEPLOY_URL"
@@ -395,6 +407,7 @@ runs:
       id: logs
       if: ${{ inputs.logs-check-only == 'true' && inputs.telegram-notify-only != 'true' }}
       shell: bash
+      working-directory: ${{ inputs.working-directory }}
       env:
         INPUT_DEPLOY_URL: ${{ inputs.deploy-url }}
         INPUT_TOKEN: ${{ inputs.token }}
@@ -423,4 +436,5 @@ runs:
         W7S_LOGS_LIMIT="$INPUT_LOGS_LIMIT" \
         W7S_LOGS_KIND="$INPUT_LOGS_KIND" \
         W7S_LOGS_LEVEL="$INPUT_LOGS_LEVEL" \
+        W7S_APPLICATION="$(node "$GITHUB_ACTION_PATH/scripts/read-application-name.cjs" "$PWD")" \
           node "$GITHUB_ACTION_PATH/scripts/write-logs-summary.cjs" "$INPUT_DEPLOY_URL"

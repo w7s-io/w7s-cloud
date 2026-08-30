@@ -61,7 +61,7 @@ jobs:
 - `telegram-notify-only`: Send or update the Telegram deployment status message without installing, building, deploying, checking usage, or fetching logs. Defaults to `false`.
 - `telegram-status-stage`: Status stage to send when `telegram-notify-only` is `true`. Defaults to `start`.
 
-The action packages the working directory as a ZIP archive, excluding `.git`, `node_modules`, `.wrangler`, and `dist/.vite`, then posts it to the W7S deploy endpoint with repository, branch, and commit headers.
+The action packages the working directory as a ZIP archive, excluding `.git`, `node_modules`, `.wrangler`, and `dist/.vite`, then posts it to the W7S deploy endpoint with repository, branch, and commit headers. If the working directory contains a `w7s.json` with `name`, the action sends that stable application identity too. This allows separate workflows with GitHub `paths` filters to deploy only changed second-level application folders without overwriting sibling deployments.
 Telegram deployment status messages include the commit SHA and the first line of the GitHub commit message when the workflow event provides one.
 
 If the workflow deploys a build directory with `working-directory` and that directory does not contain a `CNAME`, the action copies the repository root `CNAME` into the deploy directory before packaging. A `CNAME` already present in the deploy directory is left unchanged.
