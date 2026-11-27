@@ -5,7 +5,7 @@ inputs:
   deploy-url:
     description: W7S deploy endpoint.
     required: false
-    default: https://w7s.cloud/api/v1/deploy
+    default: https://w7s.io/api/v1/deploy
   token:
     description: GitHub token used for W7S deploy authorization. Defaults to github.token.
     required: false

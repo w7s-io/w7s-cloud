@@ -57,7 +57,7 @@ const logsUrlFor = (params) => {
     throw new Error("W7S logs check requires a GitHub repository in owner/repo form.");
   }
 
-  const url = new URL(params.deployUrl || "https://w7s.cloud/api/v1/deploy");
+  const url = new URL(params.deployUrl || "https://w7s.io/api/v1/deploy");
   const apiPrefix = url.pathname.replace(/\/api\/v1\/deploy\/?$/, "/api/v1");
   url.pathname = `${apiPrefix}/logs/${encodeURIComponent(repositoryParts[0])}/${encodeURIComponent(repositoryParts[1])}`;
   url.search = "";

@@ -58,7 +58,7 @@ const usageUrlFor = (params) => {
   const repositoryParts = String(params.repository || "").split("/");
   if (repositoryParts.length !== 2 || !repositoryParts[0] || !repositoryParts[1]) return null;
 
-  const url = new URL(params.deployUrl || "https://w7s.cloud/api/v1/deploy");
+  const url = new URL(params.deployUrl || "https://w7s.io/api/v1/deploy");
   const apiPrefix = url.pathname.replace(/\/api\/v1\/deploy\/?$/, "/api/v1");
   url.pathname = `${apiPrefix}/usage/${encodeURIComponent(repositoryParts[0])}/${encodeURIComponent(repositoryParts[1])}`;
   url.search = "";

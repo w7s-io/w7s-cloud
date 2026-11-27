@@ -36,7 +36,7 @@ jobs:
 
 ## Inputs
 
-- `deploy-url`: W7S deploy endpoint. Defaults to `https://w7s.cloud/api/v1/deploy`.
+- `deploy-url`: W7S deploy endpoint. Defaults to `https://w7s.io/api/v1/deploy`.
 - `token`: GitHub token used for W7S deploy authorization. Defaults to `github.token`.
 - `environment`: Optional W7S environment override.
 - `deploy-timeout`: Maximum number of seconds to allow for the deploy upload request. Defaults to `300`.
@@ -143,7 +143,7 @@ jobs:
 The same logs API can be called with curl using a GitHub token that can access the repository:
 
 ```sh
-curl "https://w7s.cloud/api/v1/logs/<owner>/<repo>?hours=1&limit=50" \
+curl "https://w7s.io/api/v1/logs/<owner>/<repo>?hours=1&limit=50" \
   -H "Authorization: Bearer $GITHUB_TOKEN"
 ```
 

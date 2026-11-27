@@ -16,7 +16,7 @@ const value = (input, fallback = "") => {
 };
 
 const statusUrlFor = (deployUrl) => {
-  const url = new URL(deployUrl || "https://w7s.cloud/api/v1/deploy");
+  const url = new URL(deployUrl || "https://w7s.io/api/v1/deploy");
   url.pathname = url.pathname.replace(/\/api\/v1\/deploy\/?$/, "/api/v1/deploy/status");
   return url.toString();
 };
